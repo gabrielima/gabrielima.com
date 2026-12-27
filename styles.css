@@ -6,21 +6,26 @@
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light dark;
 
   /* Graphite scale, tinted slightly cool to sit next to the blue */
   --graphite-950: #15171a;
   --graphite-900: #1b1e22;
   --graphite-800: #25292e;
   --graphite-700: #31363c;
+  --graphite-600: #4a5058;
   --graphite-400: #8d959e;
   --graphite-200: #c9ced4;
-  --graphite-50: #eef0f2;
+  --graphite-100: #e4e7ea;
+  --graphite-50: #f3f4f6;
 
-  /* Light, vivid blue accent */
+  /* Light, vivid blue accent, with a deeper step for light backgrounds */
+  --blue-50: #e8f4ff;
+  --blue-100: #d3eaff;
   --blue-300: #7cc4ff;
-  --blue-400: #4db0ff;
+  --blue-700: #0b6bbd;
 
+  /* Dark theme (default) */
   --bg: var(--graphite-900);
   --text: var(--graphite-200);
   --heading: var(--graphite-50);
@@ -28,6 +33,9 @@
   --chip: var(--graphite-800);
   --chip-hover: var(--graphite-700);
   --accent: var(--blue-300);
+  --accent-chip: var(--graphite-800);
+  --accent-fill: var(--blue-300);
+  --on-accent: var(--graphite-950);
 
   font-family: Manrope, system-ui, sans-serif;
   font-size: 1.0625rem;
@@ -49,8 +57,8 @@ body {
 }
 
 ::selection {
-  color: var(--graphite-950);
-  background: var(--accent);
+  color: var(--on-accent);
+  background: var(--accent-fill);
 }
 
 .page {
@@ -128,11 +136,12 @@ main.page {
 
 .chip-accent {
   color: var(--accent);
+  background: var(--accent-chip);
 }
 
 .chip-accent:hover {
-  color: var(--graphite-950);
-  background: var(--accent);
+  color: var(--on-accent);
+  background: var(--accent-fill);
 }
 
 a:focus-visible {
@@ -146,6 +155,59 @@ a:focus-visible {
   font-size: 0.8125rem;
 }
 
+/* Light theme: graphite becomes the text color, blue goes one step deeper for contrast */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #fafbfc;
+  --text: var(--graphite-600);
+  --heading: var(--graphite-900);
+  --muted: #6b737c;
+  --chip: var(--graphite-100);
+  --chip-hover: #d6dade;
+  --accent: var(--blue-700);
+  --accent-chip: var(--blue-50);
+  --accent-fill: var(--blue-700);
+  --on-accent: #fff;
+}
+
+:root[data-theme="dark"] { color-scheme: dark; }
+
+.intro-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.theme-toggle:hover {
+  color: var(--heading);
+  background: var(--chip);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.theme-toggle svg { width: 1.25rem; height: 1.25rem; }
+
+.icon-sun { display: none; }
+:root[data-theme="dark"] .icon-sun { display: block; }
+:root[data-theme="dark"] .icon-moon { display: none; }
+
 @media (prefers-reduced-motion: reduce) {
-  .chip { transition: none; }
+  .chip, .theme-toggle { transition: none; }
 }
