@@ -1,17 +1,15 @@
-# Gabriel Lima’s portfolio
+# Gabriel Lima’s site
 
-The page introduces Gabriel’s experience and technical focus in English. Both resume PDFs are linked directly beneath the introduction. Visitors can also get in touch or follow his profiles.
+A single page, in English, that says who Gabriel is and what he builds now: real products with AI agents. It follows the positioning of his LinkedIn profile (Dec 2026): no focus on one industry, PIKI as the only named project.
 
 ## Reference
 
-The reference places a compact navigation bar above a narrow column, with a first-person introduction followed by a chronological experience list under a thin rule. Its contact block uses a quieter background to mark the end of the page. [Rakshit Keswani’s portfolio](https://rakshitkeswani.com/)
+Inspired by [Arian Adeli’s site](https://arianadeli.com/): a narrow column, small round portrait, name, then a few short first-person paragraphs with linked names shown as inline chips. Not copied: dark theme, a lead sentence, no logos inside the chips, no newsletter form.
 
 ## Design
 
-- An off-white ground (`#f9fafb`), slate text (`#1c2a36`), and a muted blue accent (`#2f577c`).
-- One locally hosted typeface, Manrope.
-- The sticky, text-only navigation aligns with the 50rem reading column and keeps the resume link at the right edge. The opening heading and experience read in one column, with dates right-aligned. Secondary content stacks on narrow screens.
-- The content draws from the supplied resumes. Photography and the project gallery are omitted from the page and social preview.
-- The page uses static HTML and CSS. The introduction’s brief entrance respects reduced-motion preferences.
-
-The About section presents Gabriel’s approach to changing live systems, followed by a compact education list.
+- Dark graphite background (`#1b1e22`), near-white headings (`#eef0f2`), light gray body (`#c9ced4`), muted gray for secondary lines (`#8d959e`). Same family as the LinkedIn cover.
+- One accent, a light vivid blue (`#7cc4ff`), used only for "AI agents" in the lead and the email link, which is the main action.
+- Links are neutral graphite chips; the email chip is the only blue one and fills blue on hover.
+- One locally hosted typeface, Manrope. No icons, no animation beyond the chip hover.
+- Static HTML and CSS, no build step. `assets/portfolio/social.jpg` is the 1200×630 preview image, `portrait.jpg` the portrait.
